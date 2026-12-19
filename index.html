@@ -56,6 +56,7 @@ button:hover{transform:translateY(-1px)}
 .roll{background:var(--gold);color:#3a2600}
 .out{text-align:center;margin-top:22px;padding:22px 10px 8px;border-top:2px dashed #e6dcc4}
 .name{font-size:clamp(36px,6vw,52px);line-height:1.05;color:var(--red);margin:0;transition:transform .25s}
+.out:has(.name[hidden]){border:0;padding:0;margin-top:8px}
 .pop{transform:scale(1.08)}
 .title{color:var(--soft);margin:8px 0 16px}
 .copy{background:transparent;color:var(--ink);border:2px solid #cfd6cf}
@@ -76,9 +77,9 @@ li{background:rgba(255,255,255,.14);color:var(--snow);padding:6px 12px;border-ra
 </div>
 </form>
 <div class="out" aria-live="polite">
-<p class="name" id="name">Jingle Sparkletoes</p>
-<p class="title" id="title">Head Cocoa Taster, North Pole Workshop</p>
-<button class="copy" type="button" id="copy">Copy my elf name</button>
+<p class="name" id="name" hidden></p>
+<p class="title" id="title" hidden></p>
+<button class="copy" type="button" id="copy" hidden>Copy my elf name</button>
 <div class="msg" id="msg"></div>
 </div>
 </section>
@@ -122,6 +123,7 @@ function make(seed){const h=mix(hash(seed)),h2=mix(h^0x9e3779b9),h3=mix(h2^0x7f4
  const last=pick(B,h2)+pick(C,h3);
  return{n:pick(A,h)+" "+last,t:pick(J,h5)+", "+pick(P,h5>>>8)}}
 function show(e){const n=$("name");n.textContent=e.n;$("title").textContent=e.t;$("msg").textContent="";
+ for(const i of ["name","title","copy"])$(i).hidden=false;
  n.classList.add("pop");setTimeout(()=>n.classList.remove("pop"),250);
  if(!seen.includes(e.n)){seen.unshift(e.n);seen=seen.slice(0,12);
   $("hist").innerHTML="";for(const s of seen){const li=document.createElement("li");li.textContent=s;$("hist").append(li)}
@@ -131,7 +133,7 @@ $("f").addEventListener("submit",ev=>{ev.preventDefault();const v=$("who").value
 $("roll").addEventListener("click",()=>show(make(String(Math.random()))));
 $("copy").addEventListener("click",async()=>{const t=$("name").textContent+" ("+$("title").textContent+")";
  try{await navigator.clipboard.writeText(t);$("msg").textContent="Copied!"}catch(e){$("msg").textContent="Couldn't copy. Long-press the name to copy it."}});
-$("cap").addEventListener("click",async()=>{const t="My elf name is "+$("name").textContent+", "+$("title").textContent+"! 🎄 #happyshaesmas";
+$("cap").addEventListener("click",async()=>{if($("name").hidden){$("capMsg").textContent="Get your elf name first, then copy the caption.";return}const t="My elf name is "+$("name").textContent+", "+$("title").textContent+"! 🎄 #happyshaesmas";
  try{await navigator.clipboard.writeText(t);$("capMsg").textContent="Caption copied. Paste it with your photo!"}catch(e){$("capMsg").textContent=t}});
 const hero=$("hero");for(let i=0;i<30;i++){const s=document.createElement("span");s.className="flake";s.textContent="❄";
  s.style.left=Math.random()*100+"%";s.style.fontSize=(10+Math.random()*14)+"px";s.style.animationDuration=(6+Math.random()*8)+"s";s.style.animationDelay=(-Math.random()*10)+"s";hero.append(s)}
