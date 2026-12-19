@@ -76,7 +76,7 @@ li{background:rgba(255,255,255,.14);color:var(--snow);padding:6px 12px;border-ra
 </div>
 </form>
 <div class="out" aria-live="polite">
-<p class="name" id="name">Jingle Plum Sparkletoes</p>
+<p class="name" id="name">Jingle Sparkletoes</p>
 <p class="title" id="title">Head Cocoa Taster, North Pole Workshop</p>
 <button class="copy" type="button" id="copy">Copy my elf name</button>
 <div class="msg" id="msg"></div>
@@ -108,10 +108,10 @@ li{background:rgba(255,255,255,.14);color:var(--snow);padding:6px 12px;border-ra
 
 <script>
 {
-const A=["Jingle","Twinkle","Sugar","Tinsel","Pudding","Buddy","Snowy","Pepper","Merry","Holly","Cocoa","Sparkle","Candy","Frosty","Ginger","Noel","Cookie","Pixie","Sprinkle","Nutmeg","Cinnamon","Marshmallow","Snickerdoodle","Bells","Plum","Juniper","Clementine","Velvet","Taffy","Wiggles","Biscuit","Butterscotch","Caramel","Cupcake","Dumpling","Eggnog","Fig","Fudge","Garland","Glimmer","Gumdrop","Hazel","Icicle","Ivy","Jellybean","Kringle","Lolly","Maple","Mittens","Muffin","Nibbles","Nougat","Pinecone","Pippin","Poppy","Pretzel","Pumpkin","Quill","Ribbon","Rosie","Ruby","Sage","Shimmer","Skippy","Sleighbell","Snowdrop","Sprout","Starla","Sugarplum","Sundae","Tootsie","Truffle","Tumble","Twiddle","Vanilla","Waffles","Winky","Yule","Zippy","Mochi"];
-const B=["Sparkle","Snow","Candy","Jolly","Merry","Twinkle","Tinsel","Gumdrop","Peppermint","Frost","Sugar","Mistle","Glitter","Cocoa","Fizzle","Holly","Ginger","Sleigh","Puddle","Starry","Berry","Biscuit","Bubble","Butter","Cider","Cookie","Cranberry","Cream","Crumble","Dazzle","Doodle","Fluffy","Fudge","Giggle","Glimmer","Honey","Icicle","Jingle","Kettle","Lolly","Maple","Marzipan","Muffin","Noodle","Nutty","Pine","Plum","Pudding","Ribbon","Shimmer","Snicker","Snuggle","Spruce","Toffee","Tootle","Truffle","Tumble","Waffle","Whisker","Wobble"];
-const C=["toes","bottom","pants","socks","britches","cheeks","whistle","boots","mittens","sprout","beard","bells","nose","pocket","wiggle","plum","drop","flake","berry","cap","bean","bun","button","buns","chin","crumb","cuff","dimple","dust","ears","fingers","fluff","foot","giggles","hat","heels","hopper","jumper","knees","knickers","nugget","paws","pickle","puff","scarf","shoes","skip","slippers","snout","sparks","spoon","sprinkles","stockings","stripes","tail","thumbs","twig","wink","whiskers","mitts"];
-const J=["Head Cocoa Taster","Chief Bow Tier","Reindeer Snack Manager","Lead Wrapping Paper Folder","Senior Cookie Inspector","Sleigh Bell Polisher","Naughty List Auditor","Snowflake Designer","Toy Squeak Tester","Chimney Measurement Expert","Stocking Stuffer in Chief","Candy Cane Straightener","Elf Hat Fluffer","Workshop Jingle Composer","Mitten Matchmaker"];
+const A=["Jingle","Twinkle","Sugar","Tinsel","Pudding","Buddy","Snowy","Pepper","Merry","Holly","Cocoa","Sparkle","Candy","Frosty","Ginger","Noel","Cookie","Pixie","Sprinkle","Nutmeg","Cinnamon","Marshmallow","Snickerdoodle","Bells","Plum","Juniper","Clementine","Velvet","Taffy","Wiggles","Biscuit","Butterscotch","Caramel","Cupcake","Dumpling","Eggnog","Fig","Fudge","Garland","Glimmer","Gumdrop","Hazel","Icicle","Ivy","Jellybean","Kringle","Lolly","Maple","Mittens","Muffin","Nibbles","Nougat","Pinecone","Pippin","Poppy","Pretzel","Pumpkin","Quill","Ribbon","Rosie","Ruby","Sage","Shimmer","Skippy","Sleighbell","Snowdrop","Sprout","Starla","Sugarplum","Sundae","Tootsie","Truffle","Tumble","Twiddle","Vanilla","Waffles","Yule","Zippy","Mochi"];
+const B=["Sparkle","Snow","Candy","Jolly","Merry","Twinkle","Tinsel","Gumdrop","Peppermint","Frost","Sugar","Mistle","Glitter","Cocoa","Fizzle","Holly","Ginger","Sleigh","Puddle","Starry","Berry","Biscuit","Bubble","Butter","Cider","Cookie","Cranberry","Crumble","Dazzle","Doodle","Fluffy","Fudge","Giggle","Glimmer","Honey","Icicle","Jingle","Kettle","Lolly","Maple","Marzipan","Muffin","Noodle","Nutty","Pine","Plum","Pudding","Ribbon","Shimmer","Snicker","Snuggle","Spruce","Toffee","Tootle","Truffle","Tumble","Waffle","Whisker","Wobble"];
+const C=["toes","socks","whistle","boots","mittens","sprout","beard","bells","nose","pocket","wiggle","plum","drop","flake","berry","cap","bean","button","chin","crumb","cuff","dimple","dust","ears","fingers","fluff","foot","giggles","hat","heels","hopper","jumper","knees","nugget","paws","pickle","puff","scarf","shoes","skip","slippers","snout","sparks","spoon","sprinkles","stockings","stripes","thumbs","twig","wink","whiskers","mitts"];
+const J=["Head Cocoa Taster","Chief Bow Tier","Reindeer Snack Manager","Lead Wrapping Paper Folder","Senior Cookie Inspector","Sleigh Bell Polisher","Naughty List Auditor","Snowflake Designer","Toy Squeak Tester","Chimney Measurement Expert","Stocking Stuffer in Chief","Candy Cane Straightener","Jingle Bell Tuner","Workshop Jingle Composer","Mitten Matchmaker"];
 const P=["North Pole Workshop","Candy Cane Forest","Gumdrop Lane","the Reindeer Stables","the Toy Testing Lab","Santa's Mailroom"];
 const $=i=>document.getElementById(i);
 const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
@@ -119,9 +119,8 @@ const pick=(arr,n)=>arr[n%arr.length];
 let seen=[];
 const mix=x=>{x^=x>>>16;x=Math.imul(x,0x85ebca6b);x^=x>>>13;x=Math.imul(x,0xc2b2ae35);x^=x>>>16;return x>>>0};
 function make(seed){const h=mix(hash(seed)),h2=mix(h^0x9e3779b9),h3=mix(h2^0x7f4a7c15),h4=mix(h3^0x165667b1),h5=mix(h4^0x27d4eb2f);
- const i=h%A.length,m=(i+1+h4%(A.length-1))%A.length;
  const last=pick(B,h2)+pick(C,h3);
- return{n:A[i]+" "+A[m]+" "+last,t:pick(J,h5)+", "+pick(P,h5>>>8)}}
+ return{n:pick(A,h)+" "+last,t:pick(J,h5)+", "+pick(P,h5>>>8)}}
 function show(e){const n=$("name");n.textContent=e.n;$("title").textContent=e.t;$("msg").textContent="";
  n.classList.add("pop");setTimeout(()=>n.classList.remove("pop"),250);
  if(!seen.includes(e.n)){seen.unshift(e.n);seen=seen.slice(0,12);
